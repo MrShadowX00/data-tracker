@@ -1,0 +1,35 @@
+camera:
+  source: "logitech"  # Nom bo'yicha topiladi (case-insensitive substring) — MacBook'da ham,
+                      # Mac mini'da ham config'siz ishlaydi. Yoki: 0 / 1 (indeks), "rtsp://..." (URL).
+  width: 1280
+  height: 720
+  fps_target: 2       # capture loop FPS — kamera ko'pini bersa ham shu tezlikka bo'g'iladi
+
+trigger:
+  mode: food           # "motion" | "food" | "motion+food" | "always"
+  motion_min_area: 5000   # piksel kvadrat (faqat motion/motion+food rejimida)
+  motion_var_threshold: 32
+  cooldown_sec: 2.0    # event tugagandan keyin bu vaqt davomida yangi event boshlanmaydi
+  # ROI: faqat shu to'rtburchak ichida ovqat aniqlanadi.
+  # [x1, y1, x2, y2] piksel koordinatalari. null = butun freym.
+  roi: [640, 0, 1280, 720]
+  food_conf: 0.40      # YOLO confidence — yuqori = ishonchli aniqlik
+  food_edge_margin: 15      # bbox ROI chetidan shu pikseldan yaqin bo'lsa, rad (chetda yarim ko'ringanni o'tkazmaslik)
+  food_min_box_ratio: 0.01  # bbox kamida ROI maydonining 1%ini egallashi kerak
+  yolo_model: "yolov8s.pt"  # birinchi ishga tushishda avtoyuklab oladi (~22MB)
+
+capture:
+  burst_seconds: 3.0   # trigger paytida shuncha sek davomida frame yozish
+  dedup_phash_threshold: 5   # hamming distance < shu — duplikat hisoblanadi va tashlanadi
+  jpg_quality: 90
+
+storage:
+  root: "~/captures"
+  thumbnail_max_dim: 320
+
+uploader:
+  enabled: true
+  rclone_remote: "gdrive"   # `rclone config` da yaratgan remote nomi
+  rclone_path: "aiba-tray-dataset"   # GDrive ichidagi papka
+  sync_interval_sec: 300    # har 5 minutda
+  delete_local_after_upload: false   # true qilsangiz mahalliy nusxa o'chiriladi

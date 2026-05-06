@@ -1,0 +1,22 @@
+[project]
+name = "aiba-tray-collector"
+version = "0.1.0"
+description = "Camera frame collector for food-tray dataset (motion-triggered, GDrive sync)"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "opencv-python>=4.10",
+    "numpy>=1.26",
+    "Pillow>=10.4",
+    "ImageHash>=4.3",
+    "PyYAML>=6.0",
+    "pyobjc-framework-AVFoundation>=10.3 ; sys_platform == 'darwin'",
+]
+
+[project.optional-dependencies]
+yolo = [
+    "ultralytics>=8.3",
+    "torch>=2.4",
+]
+
+[tool.uv]
+package = false

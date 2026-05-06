@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Mac mini M4'da boot bilan avtoyurish uchun.
+  O'rnatish:
+    cp launch/com.aiba.tray-collector.plist ~/Library/LaunchAgents/
+    # PROJECT_DIR ni o'zgartiring agar boshqa joyda bo'lsa
+    launchctl load ~/Library/LaunchAgents/com.aiba.tray-collector.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.aiba.tray-collector</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/mirkhujaev/.local/bin/uv</string>
+        <string>run</string>
+        <string>--directory</string>
+        <string>/Users/mirkhujaev/Documents/aiba-tray-collector</string>
+        <string>python</string>
+        <string>-m</string>
+        <string>src.main</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/mirkhujaev/Documents/aiba-tray-collector</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/mirkhujaev/Library/Logs/aiba-tray-collector.out.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/mirkhujaev/Library/Logs/aiba-tray-collector.err.log</string>
+
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+</dict>
+</plist>
